@@ -3,6 +3,8 @@ import Login from "./pages/Login";
 import Estudiante from "./pages/Estudiante";
 import Tutor from "./pages/Tutor";
 import Asesor from "./pages/Asesor";
+import Coordinador from "./pages/Coordinador";
+import { Usuario } from "./models";
 
 export default function App() {
   const [rol, setRol] = useState(null);
@@ -21,8 +23,13 @@ export default function App() {
     setNombre(null);
   };
 
-  if (!rol) return <Login onLogin={handleLogin} />;
-  if (rol === "estudiante") return <Estudiante uid={uid} nombre={nombre} onLogout={handleLogout} />;
-  if (rol === "tutor") return <Tutor onLogout={handleLogout} />;
-  if (rol === "asesor") return <Asesor onLogout={handleLogout} />;
+  // Usar herencia para verificar rol
+  const usuario = uid ? new Usuario(uid, nombre, rol) : null;
+
+  if (!usuario) return <Login onLogin={handleLogin} />;
+
+  if (usuario.getRol() === "estudiante") return <Estudiante uid={uid} nombre={nombre} onLogout={handleLogout} />;
+  if (usuario.getRol() === "tutor") return <Tutor onLogout={handleLogout} />;
+  if (usuario.getRol() === "asesor") return <Asesor onLogout={handleLogout} />;
+  if (usuario.getRol() === "coordinador") return <Coordinador uid={uid} nombre={nombre} onLogout={handleLogout} />;
 }
